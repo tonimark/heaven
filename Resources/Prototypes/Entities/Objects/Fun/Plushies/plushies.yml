@@ -567,6 +567,31 @@
     entries:
       CottonBurger: InversedLizardPlushie
 
+## Start of heaven content
+
+- type: entity
+  parent: PlushieLizard
+  id: BlueChaplainPlushie
+  name: blue chaplain plushie
+  description: An adorable stuffed toy that resembles a blue chaplain lizardperson. She is blind but continue to pray on.
+  components:
+  - type: Sprite
+    sprite: _Heaven/Objects/Fun/Plushies/bluechaplain.rsi/
+    state: icon
+  - type: Item
+    sprite: _Heaven/Objects/Fun/Plushies/bluechaplain.rsi/
+  - type: Clothing
+    sprite: _Heaven/Objects/Fun/Plushies/bluechaplain.rsi/
+    slots:
+    - HEAD
+    quickEquip: false
+    clothingVisuals:
+      head:
+      - state: equipped-HELMET
+        offset: "0, 0.03"
+
+## End of heaven content
+
 - type: entity
   parent: BasePlushie
   id: PlushieDiona # TODO Better way of doing the flowering visuals. Probably make it an "AppearanceChangeEntityEffect" on reactive?
