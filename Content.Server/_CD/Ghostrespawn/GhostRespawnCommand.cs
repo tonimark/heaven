@@ -2,7 +2,9 @@ using Content.Server.GameTicking;
 using Content.Server.Mind;
 using Content.Shared._CD.CCVars;
 using Content.Shared.Administration;
+using Content.Shared.GameTicking;
 using Content.Shared.Ghost;
+using Content.Shared.Ghost.Components;
 using Robust.Shared.Configuration;
 using Robust.Shared.Console;
 using Robust.Shared.Timing;
@@ -10,11 +12,11 @@ using Robust.Shared.Timing;
 namespace Content.Server._CD.Ghostrespawn;
 
 [AnyCommand]
-public sealed class GhostRespawnCommand : IConsoleCommand
+public sealed partial class GhostRespawnCommand : IConsoleCommand
 {
-    [Dependency] private readonly IGameTiming _gameTiming = default!;
-    [Dependency] private readonly IEntityManager _entityManager = default!;
-    [Dependency] private readonly IConfigurationManager _configurationManager = default!;
+    [Dependency] private IGameTiming _gameTiming = default!;
+    [Dependency] private IEntityManager _entityManager = default!;
+    [Dependency] private IConfigurationManager _configurationManager = default!;
 
     public string Command => "ghostrespawn";
     public string Description => "Allows the player to return to the lobby if they've been dead long enough, allowing re-entering the round as another character.";
@@ -61,7 +63,7 @@ public sealed class GhostRespawnCommand : IConsoleCommand
             return;
         }
 
-        var gameTicker = _entityManager.EntitySysManager.GetEntitySystem<GameTicker>();
+        var gameTicker = _entityManager.EntitySysManager.GetEntitySystem<ServerGameTicker>();
 
         gameTicker.Respawn(shell.Player);
     }

@@ -1,14 +1,15 @@
 using Content.Server.Administration;
 using Content.Server.Station.Systems;
 using Content.Shared.Administration;
+using Content.Shared.Station.Systems;
 using Robust.Shared.Console;
 
 namespace Content.Server._CD.Records.Commands;
 
 [AdminCommand(AdminFlags.Ban)]
-public sealed class PurgeCharacterRecordsCommand : IConsoleCommand
+public sealed partial class PurgeCharacterRecordsCommand : IConsoleCommand
 {
-    [Dependency] private readonly IEntityManager _entManager = default!;
+    [Dependency] private IEntityManager _entManager = default!;
 
     public string Command => "purgecharacterrecords";
 

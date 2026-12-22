@@ -1,11 +1,12 @@
 using Content.Server.Body.Systems;
+using Content.Shared.Body.Systems;
 using Content.Shared.Chat.TypingIndicator;
 
 namespace Content.Server._CD.Traits;
 
-public sealed class SynthSystem : EntitySystem
+public sealed partial class SynthSystem : EntitySystem
 {
-    [Dependency] private readonly BloodstreamSystem _bloodstream = default!;
+    [Dependency] private BloodstreamSystem _bloodstream = default!;
 
     public override void Initialize()
     {

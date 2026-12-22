@@ -93,7 +93,7 @@
 - type: entity
   save: false
   name: Urist McRaptor
-  parent: 
+  parent:
   - AppearanceAvali
   - BaseSpeciesMobOrganic
   id: BaseMobAvali
@@ -101,19 +101,19 @@
   components:
   - type: HumanoidProfile
     species: Avali
-  - type: Hunger
-  - type: Thirst
   - type: Icon
     sprite: _CD/Mobs/Species/Avali/parts.rsi
     state: full
   - type: Butcherable
-    butcheringType: Spike
     spawned:
     - id: FoodMeatChicken
       amount: 3
   - type: Speech
     speechVerb: Parrot # RMC did it right.
     speechSounds: MaleAvali
+    allowedEmotes: [ 'Call', 'Chirp', 'Hiss', 'Scree', 'Squawk', 'Trill', 'Warble', 'Wurble' ]
+  - type: TypingIndicator
+    proto: avali
   - type: Fixtures
     fixtures:
       fix1:
@@ -127,13 +127,11 @@
         layer:
         - MobLayer
   - type: Vocal
-    sounds:
-      Male: MaleAvali
-      Female: FemaleAvali
-      Unsexed: MaleAvali
+    emoteSounds: CDMaleAvali
   - type: Damageable
-    damageContainer: Biological
     damageModifierSet: Moth # PLACEHOLDER for now :3
+  - type: Injurable
+    damageContainer: Biological
   - type: DamageVisuals
     damageOverlayGroups:
       Brute:
@@ -154,7 +152,7 @@
         Slash: 5
   - type: Temperature
     specificHeat: 48
-    currentTemperature: 296.15
+    temperature: 296.15
   - type: TemperatureDamage
     heatDamageThreshold: 310
     coldDamageThreshold: 223

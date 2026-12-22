@@ -121,7 +121,6 @@
   - type: Puller
     needsHands: false
   - type: Butcherable
-    butcheringType: Spike
     spawned:
     - id: FoodMeatLizard
       amount: 5
@@ -129,20 +128,17 @@
   - type: Speech
     speechSounds: Lizard
     speechVerb: Reptilian
-    allowedEmotes: ['Thump']
+    allowedEmotes: ['Thump', 'Hiss', 'Purr', 'Rattle'] # CD: Added Hiss, Purr and Rattle
   - type: TypingIndicator
     proto: lizard
   - type: CreamPied
     sprite:
       sprite: Effects/creampie.rsi
       state: creampie_lizard
-  - type: Vocal
-    sounds:
-      Male: MaleReptilian
-      Female: FemaleReptilian
-      Unsexed: MaleReptilian
+  - type: Vocal # CD: More sound emotes
+    emoteSounds: CDMaleReptilian
   - type: BodyEmotes
-    soundsId: ReptilianBodyEmotes
+    soundsId: CDReptilianBodyEmotes # CD: More sound emotes
   - type: Damageable
     damageModifierSet: Scale
   - type: MeleeWeapon
@@ -153,11 +149,8 @@
     damage:
       types:
         Slash: 5
-  - type: Temperature
-    currentTemperature: 310.15
-    specificHeat: 42
   - type: TemperatureDamage
-    heatDamageThreshold: 400
+    heatDamageThreshold: 321.15
     coldDamageThreshold: 285
     coldDamage:
       types:
@@ -173,7 +166,7 @@
   - type: Wagging
 
 - type: entity
-  parent: OrganBase
+  parent: OrganBaseOrganic
   id: OrganReptilian
   abstract: true
   suffix: Reptilian

@@ -13,7 +13,7 @@ namespace Content.Client._CD.JobSlotsConsole;
 [GenerateTypedNameReferences]
 public sealed partial class JobSlotsConsoleMenu : FancyWindow
 {
-    [Dependency] private readonly IPrototypeManager _protoManager = default!;
+    [Dependency] private IPrototypeManager _protoManager = default!;
 
     private readonly Dictionary<ProtoId<DepartmentPrototype>, List<JobRow>> _departmentRows = new();
     private readonly Dictionary<ProtoId<DepartmentPrototype>, Label> _departmentLabels = new();
@@ -61,8 +61,7 @@ public sealed partial class JobSlotsConsoleMenu : FancyWindow
         foreach (var (department, jobs) in jobsByDepartment.OrderBy(x => x.Key, DepartmentUIComparer.Instance))
         {
             var sortedJobs = jobs
-                .OrderByDescending(x => x.proto.RealDisplayWeight)
-                .ThenBy(x => x.proto.LocalizedName)
+                .OrderByDescending(x => x.proto.LocalizedName) // Changed as job weights were removed. This may need to be redone. We'll see.
                 .ToList();
 
             AddDepartmentSection(department, sortedJobs);
