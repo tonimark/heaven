@@ -8,14 +8,14 @@
     delay: 10.0
   - type: Bible
     damage:
-      types:
+      types: ## Bible's healing damages, negative means actual healing since the system is on a damage concentration one instead of a healthkeeping one
         Blunt: -5
         Piercing: -5
         Slash: -5
         Heat: -5
         Cold: -5
         Shock: -5
-    damageOnFail:
+    damageOnFail: ## if healee lacks chapel acess , he will be harmed instead
       types:
         Blunt: 5
         Piercing: 5
@@ -32,7 +32,7 @@
         Holy: 25
         Blunt: 1
   - type: Prayable
-    bibleUserOnly: true
+    bibleUserOnly: true ##makes only bible users (ex: chaplain) able to summon familiars
   - type: Summonable
     specialItem: SpawnPointGhostRemilia
   - type: ReactionMixer
